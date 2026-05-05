@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Summit Edge Global - We Turn Cold Calls Into Qualified Appointments</title>
+<link rel="icon" href="https://res.cloudinary.com/dzpwky84t/image/upload/f_auto,q_auto/Summit_Logo_fjbbfw"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:#0f172a;background:#fff;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ===== CSS VARIABLES ===== */
+:root{
+  --navy:#0B1D3A;
+  --navy-mid:#122448;
+  --navy-light:#1a3260;
+  --teal:#00C9A7;
+  --teal-dark:#00a88a;
+  --teal-glow:rgba(0,201,167,0.18);
+  --white:#ffffff;
+  --gray-50:#f8fafc;
+  --gray-100:#f1f5f9;
+  --gray-200:#e2e8f0;
+  --gray-400:#94a3b8;
+  --gray-500:#64748b;
+  --gray-700:#334155;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 20px rgba(11,29,58,0.10);
+  --shadow-lg:0 8px 40px rgba(11,29,58,0.14);
+  --shadow-xl:0 20px 60px rgba(11,29,58,0.18);
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --transition:all 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.18;letter-spacing:-0.02em}
+h1{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.5vw,3rem);font-weight:800}
+h3{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700}
+p{color:var(--gray-500);font-size:1.0625rem;line-height:1.75}
+
+/* ===== UTILITY ===== */
+.container{width:90%;max-width:1160px;margin:0 auto}
+.section{padding:96px 0}
+.section-alt{background:var(--gray-50)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-glow);color:var(--teal-dark);font-size:0.8rem;font-weight:600;padding:6px 14px;border-radius:100px;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:20px}
+.badge svg{width:14px;height:14px}
+.section-label{text-align:center;margin-bottom:56px}
+.section-label h2{margin-bottom:14px;color:var(--navy)}
+.section-label p{max-width:580px;margin:0 auto;font-size:1.1rem}
+.tag{display:inline-block;background:var(--teal-glow);color:var(--teal-dark);font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;font-weight:600;font-size:0.9375rem;transition:var(--transition);white-space:nowrap}
+.btn-primary{background:var(--teal);color:var(--navy);box-shadow:0 4px 20px rgba(0,201,167,0.35)}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,201,167,0.45)}
+.btn-secondary{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.3);backdrop-filter:blur(8px)}
+.btn-secondary:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.btn-lg{padding:17px 36px;font-size:1.0625rem}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* ===== FADE-IN ANIMATION ===== */
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity 0.7s cubic-bezier(0.4,0,0.2,1),transform 0.7s cubic-bezier(0.4,0,0.2,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-delay-1{transition-delay:0.1s}
+.fade-up-delay-2{transition-delay:0.2s}
+.fade-up-delay-3{transition-delay:0.3s}
+.fade-up-delay-4{transition-delay:0.4s}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:var(--transition)}
+#navbar.scrolled{background:rgba(11,29,58,0.97);backdrop-filter:blur(16px);padding:12px 0;box-shadow:0 2px 24px rgba(0,0,0,0.2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:36px;height:36px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:20px;height:20px;color:var(--navy)}
+.nav-logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;letter-spacing:-0.02em}
+.nav-logo-text span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{color:rgba(255,255,255,0.75);font-size:0.875rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:var(--transition)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--navy);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:80px 24px 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;font-size:1.3rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ===== HERO ===== */
+#hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 55%,#0f2b5c 100%);min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero-bg-glow{position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(ellipse at center,rgba(0,201,167,0.12) 0%,transparent 65%);pointer-events:none}
+.hero-bg-glow-2{position:absolute;bottom:-30%;left:-10%;width:500px;height:500px;background:radial-gradient(ellipse at center,rgba(0,100,200,0.10) 0%,transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-content{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,201,167,0.12);border:1px solid rgba(0,201,167,0.25);color:var(--teal);font-size:0.8rem;font-weight:600;padding:7px 16px;border-radius:100px;margin-bottom:28px;letter-spacing:0.04em}
+.hero-badge svg{width:14px;height:14px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.hero-headline{color:#fff;margin-bottom:22px}
+.hero-headline span{background:linear-gradient(135deg,var(--teal),#4adecd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:1.15rem;margin-bottom:38px;max-width:480px;line-height:1.7}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.hero-trust{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero-trust-label{color:rgba(255,255,255,0.4);font-size:0.8rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em}
+.trust-badges{display:flex;gap:10px;flex-wrap:wrap}
+.trust-badge{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);font-size:0.75rem;font-weight:600;padding:6px 14px;border-radius:100px}
+.hero-visual{position:relative;z-index:2}
+.dashboard-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-xl);padding:28px;backdrop-filter:blur(20px);box-shadow:var(--shadow-xl)}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.dash-title{color:#fff;font-weight:700;font-size:0.95rem;font-family:'Plus Jakarta Sans',sans-serif}
+.dash-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.5s infinite}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.dash-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-md);padding:16px 14px;text-align:center}
+.dash-stat-num{color:#fff;font-size:1.5rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;display:block;margin-bottom:4px}
+.dash-stat-num span{color:var(--teal)}
+.dash-stat-label{color:rgba(255,255,255,0.45);font-size:0.7rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.dash-chart{background:rgba(255,255,255,0.04);border-radius:var(--radius-md);padding:18px;margin-bottom:20px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:70px}
+.chart-bar{flex:1;border-radius:4px 4px 0 0;background:rgba(0,201,167,0.25);transition:height 0.6s ease}
+.chart-bar.active{background:var(--teal)}
+.dash-appointments{display:flex;flex-direction:column;gap:10px}
+.appt-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);padding:12px 14px}
+.appt-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.appt-dot.green{background:#22c55e}
+.appt-dot.teal{background:var(--teal)}
+.appt-dot.blue{background:#60a5fa}
+.appt-info{flex:1}
+.appt-name{color:#fff;font-size:0.8rem;font-weight:600}
+.appt-time{color:rgba(255,255,255,0.4);font-size:0.7rem}
+.appt-tag{font-size:0.68rem;font-weight:600;padding:3px 8px;border-radius:100px;background:rgba(0,201,167,0.15);color:var(--teal)}
+.floating-card{position:absolute;background:rgba(11,29,58,0.9);border:1px solid rgba(0,201,167,0.25);border-radius:var(--radius-md);padding:14px 18px;backdrop-filter:blur(16px);box-shadow:var(--shadow-lg)}
+.floating-card-1{top:-20px;left:-30px;animation:float1 4s ease-in-out infinite}
+.floating-card-2{bottom:-10px;right:-20px;animation:float2 5s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.fc-label{color:rgba(255,255,255,0.5);font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.fc-value{color:#fff;font-size:1.2rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.fc-value span{color:var(--teal)}
+
+/* ===== LOGOS/SOCIAL PROOF BAR ===== */
+#social-proof{background:var(--navy);padding:28px 0;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)}
+.proof-inner{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.proof-item{color:rgba(255,255,255,0.35);font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;display:flex;align-items:center;gap:8px}
+.proof-item svg{width:16px;height:16px;color:var(--teal);opacity:0.8}
+
+/* ===== PROBLEM SECTION ===== */
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.problem-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:36px 30px;text-align:center;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.problem-card:hover{border-color:rgba(0,201,167,0.4);box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.problem-icon{width:60px;height:60px;border-radius:var(--radius-md);background:var(--gray-50);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border:1.5px solid var(--gray-200)}
+.problem-icon svg{width:26px;height:26px;color:#f87171}
+.problem-card h3{color:var(--navy);margin-bottom:10px;font-size:1.1rem}
+.problem-card p{font-size:0.9375rem;line-height:1.65}
+
+/* ===== SOLUTION SECTION ===== */
+.solution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.solution-card{background:#fff;border-radius:var(--radius-lg);padding:40px 32px;border:1px solid var(--gray-200);position:relative;overflow:hidden;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.solution-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),#4adecd);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.solution-card:hover::before{transform:scaleX(1)}
+.solution-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.solution-num{font-size:0.75rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px}
+.solution-icon{width:52px;height:52px;border-radius:var(--radius-md);background:var(--teal-glow);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.solution-icon svg{width:24px;height:24px;color:var(--teal-dark)}
+.solution-card h3{color:var(--navy);margin-bottom:12px}
+.solution-card p{font-size:0.9375rem;margin-bottom:20px}
+.solution-list{display:flex;flex-direction:column;gap:8px}
+.solution-list li{display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--gray-700)}
+.solution-list li svg{width:16px;height:16px;color:var(--teal);flex-shrink:0}
+
+/* ===== HOW IT WORKS ===== */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:1.5px;background:linear-gradient(90deg,transparent,var(--gray-200),var(--teal),var(--gray-200),transparent);z-index:0}
+.step-card{text-align:center;padding:0 24px;position:relative;z-index:1}
+.step-num{width:80px;height:80px;border-radius:50%;background:var(--white);border:2px solid var(--gray-200);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;box-shadow:var(--shadow-md);transition:var(--transition)}
+.step-num:hover{border-color:var(--teal);box-shadow:0 0 0 8px var(--teal-glow)}
+.step-num-inner{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.step-card h3{color:var(--navy);margin-bottom:10px;font-size:1.05rem}
+.step-card p{font-size:0.9rem}
+
+/* ===== INDUSTRIES ===== */
+.industries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.industry-card{border-radius:var(--radius-lg);overflow:hidden;position:relative;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;cursor:default;transition:var(--transition)}
+.industry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl)}
+.industry-bg{position:absolute;inset:0;z-index:0}
+.industry-bg-roofing{background:linear-gradient(160deg,#1e3a5f 0%,#0d2137 100%)}
+.industry-bg-solar{background:linear-gradient(160deg,#2d4a1e 0%,#1a2d0e 100%)}
+.industry-bg-health{background:linear-gradient(160deg,#1e2d5f 0%,#0e1a3a 100%)}
+.industry-icon{width:56px;height:56px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;z-index:1}
+.industry-icon svg{width:26px;height:26px;color:#fff}
+.industry-card h3{color:#fff;margin-bottom:8px;font-size:1.2rem;position:relative;z-index:1}
+.industry-card p{color:rgba(255,255,255,0.6);font-size:0.875rem;position:relative;z-index:1}
+.industry-badge{position:relative;z-index:1;margin-top:16px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,201,167,0.2);border:1px solid rgba(0,201,167,0.3);color:var(--teal);font-size:0.72rem;font-weight:700;padding:5px 12px;border-radius:100px}
+.industry-glow{position:absolute;bottom:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(0,201,167,0.08);z-index:0}
+
+/* ===== STATS ===== */
+#stats{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:80px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;background:rgba(255,255,255,0.06);border-radius:var(--radius-xl);overflow:hidden}
+.stat-block{background:rgba(11,29,58,0.95);padding:48px 32px;text-align:center;transition:var(--transition)}
+.stat-block:hover{background:rgba(255,255,255,0.04)}
+.stat-number{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:900;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;line-height:1;margin-bottom:10px}
+.stat-number span{color:var(--teal)}
+.stat-label{color:rgba(255,255,255,0.5);font-size:0.875rem;font-weight:500}
+.stat-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--teal-glow);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.stat-icon svg{width:22px;height:22px;color:var(--teal)}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.testimonial-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:36px 30px;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.testimonial-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:rgba(0,201,167,0.3)}
+.stars{display:flex;gap:3px;margin-bottom:20px}
+.stars svg{width:17px;height:17px;color:#f59e0b}
+.testimonial-text{color:var(--gray-700);font-size:0.9375rem;line-height:1.75;margin-bottom:24px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
+.author-name{font-weight:700;font-size:0.875rem;color:var(--navy)}
+.author-title{font-size:0.78rem;color:var(--gray-400)}
+
+/* ===== OFFER SECTION ===== */
+#offer{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);padding:96px 0;position:relative;overflow:hidden}
+.offer-glow{position:absolute;top:-60%;right:-10%;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,0.07);pointer-events:none}
+.offer-inner{text-align:center;position:relative;z-index:1}
+.offer-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);color:#fff;font-size:0.78rem;font-weight:700;padding:6px 16px;border-radius:100px;margin-bottom:22px;text-transform:uppercase;letter-spacing:0.06em}
+.offer-inner h2{color:#fff;margin-bottom:16px}
+.offer-inner p{color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto}
+.offer-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.btn-white{background:#fff;color:var(--teal-dark);box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.2)}
+.offer-note{color:rgba(255,255,255,0.6);font-size:0.82rem}
+
+/* ===== LEAD FORM ===== */
+#lead-form{background:var(--gray-50);padding:96px 0}
+.form-wrapper{max-width:720px;margin:0 auto}
+.form-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:52px 48px;box-shadow:var(--shadow-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.85rem;font-weight:600;color:var(--navy)}
+.form-group input,.form-group select{border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);padding:13px 16px;font-size:0.9375rem;font-family:'Inter',sans-serif;color:var(--navy);background:#fff;transition:var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow)}
+.form-group input::placeholder{color:var(--gray-400)}
+.form-group select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-submit{width:100%;padding:16px;font-size:1.0625rem}
+.form-disclaimer{text-align:center;color:var(--gray-400);font-size:0.78rem;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.form-disclaimer svg{width:14px;height:14px;color:var(--gray-400)}
+.form-success{display:none;text-align:center;padding:32px}
+.form-success svg{width:56px;height:56px;color:var(--teal);margin:0 auto 16px}
+.form-success h3{color:var(--navy);margin-bottom:8px}
+.form-success p{font-size:0.9375rem}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1.5px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;transition:var(--transition)}
+.faq-item.open{border-color:rgba(0,201,167,0.4);box-shadow:0 0 0 4px var(--teal-glow)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;cursor:pointer;background:#fff;gap:16px}
+.faq-question h4{font-size:0.9375rem;font-weight:600;color:var(--navy);line-height:1.4}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition)}
+.faq-item.open .faq-icon{background:var(--teal);transform:rotate(45deg)}
+.faq-icon svg{width:14px;height:14px;color:var(--gray-500)}
+.faq-item.open .faq-icon svg{color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1)}
+.faq-answer-inner{padding:0 26px 22px;color:var(--gray-500);font-size:0.9375rem;line-height:1.75}
+
+/* ===== FINAL CTA ===== */
+#final-cta{background:var(--navy);padding:96px 0;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,201,167,0.08) 0%,transparent 70%);pointer-events:none}
+.final-cta-inner{position:relative;z-index:1}
+.final-cta-inner h2{color:#fff;margin-bottom:18px}
+.final-cta-inner p{color:rgba(255,255,255,0.6);font-size:1.1rem;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto}
+.cta-micro{color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:18px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--navy-mid);padding:56px 0 28px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{color:rgba(255,255,255,0.4);font-size:0.875rem;margin-top:16px;max-width:260px}
+.footer-col h4{color:#fff;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(255,255,255,0.45);font-size:0.875rem;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--teal)}
+.footer-contact{color:rgba(255,255,255,0.45);font-size:0.875rem;display:flex;flex-direction:column;gap:10px}
+.footer-contact a{color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:8px;transition:color 0.2s}
+.footer-contact a:hover{color:var(--teal)}
+.footer-contact a svg{width:14px;height:14px;flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,0.25);font-size:0.8rem}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{max-width:520px;margin:0 auto}
+  .industries-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .section{padding:64px 0}
+  h1{font-size:2.2rem}
+  h2{font-size:1.8rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .steps-grid::before{display:none}
+  .steps-grid{gap:40px}
+  .industries-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-card{padding:36px 24px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-brand{grid-column:1}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .hero-ctas{flex-direction:column;align-items:flex-start}
+  .offer-ctas{flex-direction:column;align-items:center}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .dash-stats{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:480px){
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .stats-grid{grid-template-columns:1fr}
+  .industries-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .form-card{padding:28px 20px}
+}
+
+/* ===== LOGO IMAGE ===== */
+.nav-logo-img{height:40px;width:auto;display:block;max-width:200px;object-fit:contain}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,29,58,0.88);backdrop-filter:blur(8px);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s ease}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:var(--radius-xl);max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--shadow-xl);transform:translateY(28px);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+.modal-overlay.active .modal-box{transform:translateY(0)}
+.modal-header{padding:26px 32px 20px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-header h3{color:var(--navy);font-size:1.25rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-0.01em}
+.modal-close{width:36px;height:36px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);border:none;flex-shrink:0}
+.modal-close:hover{background:var(--gray-200)}
+.modal-close svg{width:16px;height:16px;color:var(--gray-500)}
+.modal-body{padding:28px 32px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.modal-body h4{color:var(--navy);font-size:0.95rem;font-weight:700;margin:22px 0 8px;font-family:'Plus Jakarta Sans',sans-serif}
+.modal-body h4:first-of-type{margin-top:0}
+.modal-body p{color:var(--gray-500);font-size:0.9rem;line-height:1.75;margin-bottom:6px}
+.modal-body ul{color:var(--gray-500);font-size:0.9rem;line-height:1.75;padding-left:20px;margin-bottom:8px;list-style:disc}
+.modal-footer{padding:18px 32px 26px;border-top:1px solid var(--gray-200);flex-shrink:0;text-align:center}
+.modal-footer p{color:var(--gray-400);font-size:0.78rem}
+@media(max-width:640px){
+  .modal-header,.modal-body,.modal-footer{padding-left:20px;padding-right:20px}
+  .modal-box{border-radius:var(--radius-lg);max-height:92vh}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <img src="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938952/SummitEdgeGlobal_Logo_g6kybn.png" alt="Summit Edge Global" class="nav-logo-img"/>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Services</a></li>
+        <li><a href="#how-it-works">Process</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#testimonials">Results</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#lead-form" class="btn btn-primary">Book Free Call</a>
+      </div>
+      <div class="hamburger" id="hamburger" role="button" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#problem" class="mobile-nav-link">Problem</a>
+  <a href="#solution" class="mobile-nav-link">Services</a>
+  <a href="#how-it-works" class="mobile-nav-link">Process</a>
+  <a href="#industries" class="mobile-nav-link">Industries</a>
+  <a href="#testimonials" class="mobile-nav-link">Results</a>
+  <a href="#faq" class="mobile-nav-link">FAQ</a>
+  <a href="#lead-form" class="btn btn-primary btn-lg">Book Free Call</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Live Outreach Team - Booking Now
+        </div>
+        <h1 class="hero-headline fade-up">We Turn Cold Calls Into <span>Qualified Appointments</span></h1>
+        <p class="hero-sub fade-up fade-up-delay-1">Stop chasing dead leads. Summit Edge Global connects your sales team with pre-qualified decision-makers, so you close more deals, faster.</p>
+        <div class="hero-ctas fade-up fade-up-delay-2">
+          <a href="#lead-form" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book a Free Strategy Call
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary btn-lg">
+            See How It Works
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero-trust fade-up fade-up-delay-3">
+          <span class="hero-trust-label">Trusted in</span>
+          <div class="trust-badges">
+            <span class="trust-badge">Roofing</span>
+            <span class="trust-badge">Solar</span>
+            <span class="trust-badge">Healthcare</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up fade-up-delay-2">
+        <div style="position:relative">
+          <div class="floating-card floating-card-1">
+            <div class="fc-label">This Month</div>
+            <div class="fc-value"><span>+47</span> Appts Booked</div>
+          </div>
+          <div class="dashboard-card">
+            <div class="dash-header">
+              <span class="dash-title">Live Dashboard</span>
+              <span class="dash-dot"></span>
+            </div>
+            <div class="dash-stats">
+              <div class="dash-stat">
+                <span class="dash-stat-num" data-counter="47" data-suffix="">47</span>
+                <span class="dash-stat-label">Appointments</span>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-num"><span style="color:var(--teal)">3.2</span>x</span>
+                <span class="dash-stat-label">Avg ROI</span>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-num" data-counter="94" data-suffix="%">94%</span>
+                <span class="dash-stat-label">Show Rate</span>
+              </div>
+            </div>
+            <div class="dash-chart">
+              <div style="color:rgba(255,255,255,0.4);font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px">Weekly Bookings</div>
+              <div class="chart-bars">
+                <div class="chart-bar" style="height:45%"></div>
+                <div class="chart-bar" style="height:60%"></div>
+                <div class="chart-bar" style="height:50%"></div>
+                <div class="chart-bar" style="height:75%"></div>
+                <div class="chart-bar active" style="height:88%"></div>
+                <div class="chart-bar" style="height:70%"></div>
+                <div class="chart-bar active" style="height:95%"></div>
+              </div>
+            </div>
+            <div class="dash-appointments">
+              <div class="appt-item">
+                <div class="appt-dot green"></div>
+                <div class="appt-info">
+                  <div class="appt-name">Mike Johnson, Roofing Co.</div>
+                  <div class="appt-time">Today, 2:30 PM</div>
+                </div>
+                <span class="appt-tag">Confirmed</span>
+              </div>
+              <div class="appt-item">
+                <div class="appt-dot teal"></div>
+                <div class="appt-info">
+                  <div class="appt-name">Sarah Lee, SolarTech LLC</div>
+                  <div class="appt-time">Tomorrow, 10:00 AM</div>
+                </div>
+                <span class="appt-tag">Confirmed</span>
+              </div>
+              <div class="appt-item">
+                <div class="appt-dot blue"></div>
+                <div class="appt-info">
+                  <div class="appt-name">Dr. Patel, MedGroup</div>
+                  <div class="appt-time">Thu, 3:00 PM</div>
+                </div>
+                <span class="appt-tag">Pending</span>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-2">
+            <div class="fc-label">Avg. Cost / Appt</div>
+            <div class="fc-value"><span>$</span>38.50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL PROOF BAR ===== -->
+<div id="social-proof">
+  <div class="container">
+    <div class="proof-inner">
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        500+ Appointments Booked
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        40+ Active Clients
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        3x Average ROI
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        94% Appointment Show Rate
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROBLEM SECTION ===== -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        The Problem
+      </div>
+      <h2>Sound Familiar?</h2>
+      <p>Most B2B companies are bleeding money on outreach that doesn't convert. Here's why.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card fade-up">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Low-Quality Leads</h3>
+        <p>Your pipeline is full of contacts that never convert: wrong fit, wrong timing, wrong interest. Your team wastes hours chasing ghosts.</p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-1">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Wasted Ad Spend</h3>
+        <p>Pouring money into ads that bring in unqualified inquiries. High CPL with low close rates. The ROI math simply doesn't work.</p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-2">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Sales Team Inefficiency</h3>
+        <p>Closers spending time on cold prospecting instead of closing. Your best people are doing $15/hr work when they should be closing $15k deals.</p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-3">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Empty Calendars</h3>
+        <p>Inconsistent outreach means feast-or-famine booking cycles. No predictable pipeline = no predictable revenue. It's a growth ceiling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION SECTION ===== -->
+<section id="solution" class="section section-alt">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Our Solution
+      </div>
+      <h2>Done-For-You Outreach That <span style="color:var(--teal)">Fills Your Calendar</span></h2>
+      <p>We handle the entire front-end of your sales process, so your closers only talk to people ready to buy.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-card fade-up">
+        <div class="solution-num">01: Cold Calling</div>
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.93a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <h3>High-Volume Cold Calling</h3>
+        <p>Our trained agents make hundreds of targeted calls per day using proven scripts tailored to your industry and offer.</p>
+        <ul class="solution-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Industry-specific scripts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified prospect lists</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Real-time call tracking</li>
+        </ul>
+      </div>
+      <div class="solution-card fade-up fade-up-delay-1">
+        <div class="solution-num">02: Lead Qualification</div>
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <h3>Lead Qualification & Screening</h3>
+        <p>Every prospect is screened against your criteria before reaching your team. No time wasted on unfit leads.</p>
+        <ul class="solution-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>BANT qualification framework</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Custom criteria matching</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Detailed lead notes</li>
+        </ul>
+      </div>
+      <div class="solution-card fade-up fade-up-delay-2">
+        <div class="solution-num">03: Appointment Setting</div>
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Appointment Setting</h3>
+        <p>Qualified leads get booked directly onto your calendar, confirmed, reminded, and ready to talk business.</p>
+        <ul class="solution-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Calendar integration</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Automated reminders</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>94% show-up rate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Process
+      </div>
+      <h2>From Kickoff to Booked Calls in 7 Days</h2>
+      <p>We move fast. Our streamlined onboarding gets your pipeline flowing within one week.</p>
+    </div>
+    <div class="steps-grid fade-up">
+      <div class="step-card">
+        <div class="step-num">
+          <div class="step-num-inner">1</div>
+        </div>
+        <h3>Strategy Call</h3>
+        <p>We deep-dive into your offer, ideal customer, and goals to build a targeted outreach plan.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">
+          <div class="step-num-inner">2</div>
+        </div>
+        <h3>Setup & Build</h3>
+        <p>Custom scripts, verified prospect lists, and campaign infrastructure ready in 48 hours.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">
+          <div class="step-num-inner">3</div>
+        </div>
+        <h3>Active Outreach</h3>
+        <p>Our agents hit the phones. Live tracking, weekly reporting, and continuous optimization.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">
+          <div class="step-num-inner">4</div>
+        </div>
+        <h3>Appointments Land</h3>
+        <p>Qualified, confirmed appointments appear on your calendar. Your closers take it from there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDUSTRIES ===== -->
+<section id="industries" class="section section-alt">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/></svg>
+        Industries
+      </div>
+      <h2>Built for Your Industry</h2>
+      <p>Deep expertise in high-ticket B2B verticals where our outreach system consistently delivers results.</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card fade-up">
+        <div class="industry-bg industry-bg-roofing"></div>
+        <div class="industry-glow"></div>
+        <div class="industry-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Roofing</h3>
+        <p>Generate storm-damage leads and residential/commercial inspections on demand.</p>
+        <div class="industry-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><circle cx="12" cy="12" r="10"/></svg>
+          35+ appts/month avg
+        </div>
+      </div>
+      <div class="industry-card fade-up fade-up-delay-1">
+        <div class="industry-bg industry-bg-solar"></div>
+        <div class="industry-glow"></div>
+        <div class="industry-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </div>
+        <h3>Solar</h3>
+        <p>Pre-qualified homeowners ready to discuss solar savings, with real interest and real intent.</p>
+        <div class="industry-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><circle cx="12" cy="12" r="10"/></svg>
+          40+ appts/month avg
+        </div>
+      </div>
+      <div class="industry-card fade-up fade-up-delay-2">
+        <div class="industry-bg industry-bg-health"></div>
+        <div class="industry-glow"></div>
+        <div class="industry-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Healthcare</h3>
+        <p>Connect with practice managers, medical directors, and procurement decision-makers.</p>
+        <div class="industry-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><circle cx="12" cy="12" r="10"/></svg>
+          25+ appts/month avg
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section id="stats">
+  <div class="container">
+    <div class="section-label fade-up" style="margin-bottom:48px">
+      <div class="badge" style="background:rgba(0,201,167,0.15);color:var(--teal)">Results</div>
+      <h2 style="color:#fff">Numbers That Matter</h2>
+      <p style="color:rgba(255,255,255,0.5)">Real outcomes from real campaigns. No vanity metrics.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-block fade-up">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-number"><span class="counter" data-target="500" data-suffix="+">0</span></div>
+        <div class="stat-label">Appointments Booked</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-1">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="stat-number"><span class="counter" data-target="3" data-suffix="x">0</span></div>
+        <div class="stat-label">Average Client ROI</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-2">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="stat-number"><span class="counter" data-target="40" data-suffix="+">0</span></div>
+        <div class="stat-label">Active Clients</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-3">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="stat-number"><span class="counter" data-target="94" data-suffix="%">0</span></div>
+        <div class="stat-label">Appointment Show Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Testimonials
+      </div>
+      <h2>What Our Clients Say</h2>
+      <p>Don't just take our word for it. Here's what business owners experienced after working with us.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Summit Edge Global changed our business. We went from 5 appointments a week to over 12, all qualified, all showing up. Our closers are happier and our revenue is up 40% in 3 months."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Marcus Reynolds</div>
+            <div class="author-title">Owner, Reynolds Roofing Co., Texas</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-1">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"We tried 3 other lead gen companies before Summit Edge Global. Night and day difference. The leads are actually interested and the team is responsive. ROI within the first 30 days."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JK</div>
+          <div>
+            <div class="author-name">Jennifer Kim</div>
+            <div class="author-title">VP Sales, BrightSolar Systems, California</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-2">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Their team genuinely understands healthcare outreach, compliance aware, professional on the phone, and delivers results. We're seeing a consistent 20+ qualified meetings per month."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DP</div>
+          <div>
+            <div class="author-name">Dr. David Patel</div>
+            <div class="author-title">Director, MedGroup Partners, Florida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFER SECTION ===== -->
+<section id="offer">
+  <div class="offer-glow"></div>
+  <div class="container">
+    <div class="offer-inner fade-up">
+      <div class="offer-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Limited Time Offer
+      </div>
+      <h2>Get Your First 10 Leads Free</h2>
+      <p>No contracts. No risk. Experience the Summit Edge Global difference - we'll send your first 10 qualified leads at zero cost.</p>
+      <div class="offer-ctas">
+        <a href="#lead-form" class="btn btn-white btn-lg">
+          Claim Free Leads
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#lead-form" class="btn btn-secondary btn-lg">Book Strategy Call</a>
+      </div>
+      <p class="offer-note">No credit card required. Results within 7 days or we keep working for free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEAD FORM ===== -->
+<section id="lead-form" class="section">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get Started
+      </div>
+      <h2>Book Your Free Strategy Call</h2>
+      <p>Tell us about your business and we'll show you exactly how many appointments we can generate for you.</p>
+    </div>
+    <div class="form-wrapper fade-up">
+      <div class="form-card">
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="John Smith" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">Business Email *</label>
+              <input type="email" id="email" name="email" placeholder="john@company.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+880 XXXX XXXXXX" required/>
+            </div>
+            <div class="form-group">
+              <label for="industry">Industry *</label>
+              <select id="industry" name="industry" required>
+                <option value="" disabled selected>Select your industry</option>
+                <option value="roofing">Roofing</option>
+                <option value="solar">Solar</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Your Company LLC"/>
+            </div>
+          </div>
+          <br/>
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book My Free Strategy Call
+          </button>
+          <p class="form-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Your info is 100% private. No spam, ever.
+          </p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <h3>You're on the list!</h3>
+          <p>We'll reach out within 24 hours to schedule your free strategy call. Check your email for confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section section-alt">
+  <div class="container">
+    <div class="section-label fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before getting started with Summit Edge Global.</p>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How quickly can you start generating appointments?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Most clients see their first appointments within 5-7 business days of onboarding. We move fast - our setup process is streamlined to get your campaign live within 48 hours of receiving your onboarding info.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How do you qualify leads before booking appointments?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We use a BANT-based qualification framework (Budget, Authority, Need, Timeline) tailored to your specific criteria. Every prospect is screened for fit before a calendar invite goes out; no one lands on your calendar unless they meet your requirements.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Do you provide scripts and prospect lists?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, we build everything for you. Our team writes industry-specific cold call scripts, handles list building using verified data, and manages the entire outreach stack. You just show up to the calls.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is there a long-term contract required?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No lock-in contracts. We work on a monthly basis and earn your continued business through results. We're so confident in our system that we offer your first 10 leads free with zero risk to get started.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How many appointments can I expect per month?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">It varies by industry and package, but our average client receives 25–40 qualified appointments per month. Roofing and solar clients tend to be on the higher end. During your strategy call, we'll set realistic targets based on your market and capacity.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What if I'm not happy with the results?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We stand behind our work. If we don't hit agreed-upon benchmarks, we continue working at no additional charge until we do. Your success is how we grow, and we have every incentive to deliver.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="final-cta">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="final-cta-inner fade-up">
+      <div class="badge" style="background:rgba(0,201,167,0.15);color:var(--teal);margin-bottom:24px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.93a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Ready to Grow?
+      </div>
+      <h2 style="color:#fff">Stop Leaving Revenue on the Table</h2>
+      <p>Every week without a predictable appointment pipeline is revenue lost. Let's fix that, starting this week.</p>
+      <a href="#lead-form" class="btn btn-primary btn-lg">
+        Start Booking Appointments
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <p class="cta-micro">Free strategy call · No contracts · Results in 7 days</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="margin-bottom:0">
+          <img src="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938952/SummitEdgeGlobal_Logo_g6kybn.png" alt="Summit Edge Global" class="nav-logo-img"/>
+        </a>
+        <p>B2B outreach specialists delivering qualified appointments for roofing, solar, and healthcare companies across North America.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#solution">Cold Calling</a></li>
+          <li><a href="#solution">Lead Qualification</a></li>
+          <li><a href="#solution">Appointment Setting</a></li>
+          <li><a href="#how-it-works">Our Process</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#industries">Roofing</a></li>
+          <li><a href="#industries">Solar</a></li>
+          <li><a href="#industries">Healthcare</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <a href="mailto:career.summitedge@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            career.summitedge@gmail.com
+          </a>
+          <a href="tel:+8801522122194">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.93a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +8801522122194
+          </a>
+          <span>Mon–Fri, 9am–6pm EST</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Summit Edge Global. All rights reserved.</p>
+      <p style="display:flex;gap:20px">
+        <a href="javascript:void(0)" onclick="openModal('privacyModal')" style="color:rgba(255,255,255,0.25);font-size:0.8rem;transition:color 0.2s" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="openModal('termsModal')" style="color:rgba(255,255,255,0.25);font-size:0.8rem;transition:color 0.2s" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Terms of Service</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== PRIVACY POLICY MODAL ===== -->
+<div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="privacyTitle">Privacy Policy</h3>
+      <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> May 1, 2026</p>
+      <p>Summit Edge Global ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or engage with our services.</p>
+      <h4>1. Information We Collect</h4>
+      <p>We may collect the following types of information:</p>
+      <ul>
+        <li><strong>Contact Information:</strong> Name, email address, phone number, and company name submitted via our contact form.</li>
+        <li><strong>Usage Data:</strong> Pages visited, time spent, browser type, and referring URLs collected automatically via cookies and analytics tools.</li>
+        <li><strong>Communications:</strong> Records of emails or messages you send us.</li>
+      </ul>
+      <h4>2. How We Use Your Information</h4>
+      <p>We use the information we collect to:</p>
+      <ul>
+        <li>Respond to inquiries and schedule strategy calls</li>
+        <li>Deliver our appointment-setting and lead generation services</li>
+        <li>Send service updates and relevant business communications</li>
+        <li>Analyze site usage to improve our website and offerings</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+      <h4>3. Sharing of Information</h4>
+      <p>We do not sell or rent your personal information to third parties. We may share data with trusted service providers who assist in operating our business (e.g., CRM platforms, email providers), subject to confidentiality obligations. We may disclose information if required by law or to protect our legal rights.</p>
+      <h4>4. Cookies</h4>
+      <p>Our website uses cookies and similar technologies to enhance your browsing experience and gather analytics data. You may disable cookies through your browser settings; however, some features of the site may not function properly as a result.</p>
+      <h4>5. Data Security</h4>
+      <p>We implement industry-standard technical and organizational measures to protect your information against unauthorized access, alteration, disclosure, or destruction. However, no internet transmission is 100% secure, and we cannot guarantee absolute security.</p>
+      <h4>6. Data Retention</h4>
+      <p>We retain your personal data only as long as necessary to fulfill the purposes outlined in this policy or as required by applicable law. You may request deletion of your data at any time by contacting us.</p>
+      <h4>7. Your Rights</h4>
+      <p>Depending on your jurisdiction, you may have the right to access, correct, or delete your personal data, object to or restrict processing, and withdraw consent at any time. To exercise these rights, contact us at the address below.</p>
+      <h4>8. Third-Party Links</h4>
+      <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices of those sites and encourage you to review their privacy policies.</p>
+      <h4>9. Changes to This Policy</h4>
+      <p>We reserve the right to update this Privacy Policy at any time. Changes will be posted on this page with an updated effective date. Continued use of our services after changes constitutes acceptance of the revised policy.</p>
+      <h4>10. Contact Us</h4>
+      <p>If you have questions about this Privacy Policy, please contact us:</p>
+      <p><strong>Summit Edge Global</strong><br/>Email: <a href="mailto:career.summitedge@gmail.com" style="color:var(--teal-dark)">career.summitedge@gmail.com</a><br/>Phone: <a href="tel:+8801522122194" style="color:var(--teal-dark)">+8801522122194</a></p>
+    </div>
+    <div class="modal-footer">
+      <p>This policy applies to Summit Edge Global and all associated services.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TERMS OF SERVICE MODAL ===== -->
+<div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="termsTitle">Terms of Service</h3>
+      <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> May 1, 2026</p>
+      <p>Please read these Terms of Service ("Terms") carefully before using the Summit Edge Global website or engaging our services. By accessing our site or contracting our services, you agree to be bound by these Terms.</p>
+      <h4>1. Services</h4>
+      <p>Summit Edge Global provides B2B outreach services including cold calling, lead qualification, and appointment setting. Specific deliverables, timelines, and pricing are defined in individual service agreements executed between Summit Edge Global and each client.</p>
+      <h4>2. Eligibility</h4>
+      <p>By using our website or services, you represent that you are at least 18 years of age and have the authority to enter into a binding agreement on behalf of yourself or your organization.</p>
+      <h4>3. Client Obligations</h4>
+      <p>Clients agree to:</p>
+      <ul>
+        <li>Provide accurate and complete information required for campaign setup</li>
+        <li>Comply with all applicable laws and regulations regarding outreach and marketing in their jurisdiction</li>
+        <li>Not use our services for any unlawful, fraudulent, or deceptive purpose</li>
+        <li>Promptly communicate feedback and updates relevant to campaign performance</li>
+      </ul>
+      <h4>4. Intellectual Property</h4>
+      <p>All content on this website, including text, graphics, logos, and scripts created by Summit Edge Global, is our exclusive property or used under license. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+      <h4>5. Confidentiality</h4>
+      <p>Both parties agree to keep confidential any proprietary information shared during the engagement, including but not limited to business strategies, customer data, pricing, and campaign details. This obligation survives termination of the service agreement.</p>
+      <h4>6. Payment</h4>
+      <p>Payment terms are specified in individual service agreements. Summit Edge Global reserves the right to suspend services for overdue accounts. All fees are non-refundable unless otherwise stated in the applicable agreement.</p>
+      <h4>7. Disclaimer of Warranties</h4>
+      <p>Our services are provided "as is" and "as available." While we commit to quality and results-focused campaigns, we do not guarantee specific revenue outcomes, as results depend on market conditions, client responsiveness, and other factors outside our control.</p>
+      <h4>8. Limitation of Liability</h4>
+      <p>To the maximum extent permitted by law, Summit Edge Global shall not be liable for any indirect, incidental, consequential, or punitive damages arising from your use of our services, even if advised of the possibility of such damages. Our total liability shall not exceed the amount paid by you for services in the preceding 30 days.</p>
+      <h4>9. Indemnification</h4>
+      <p>You agree to indemnify and hold harmless Summit Edge Global, its officers, employees, and partners from any claims, losses, or expenses arising from your breach of these Terms or misuse of our services.</p>
+      <h4>10. Termination</h4>
+      <p>Either party may terminate service engagement with written notice as specified in the service agreement. Summit Edge Global reserves the right to terminate access immediately if a client violates these Terms or engages in conduct harmful to our business or reputation.</p>
+      <h4>11. Governing Law</h4>
+      <p>These Terms shall be governed by and construed in accordance with applicable international commercial law. Any disputes shall be resolved through good-faith negotiation, and if unresolved, through binding arbitration.</p>
+      <h4>12. Changes to Terms</h4>
+      <p>We reserve the right to modify these Terms at any time. Updates will be posted on this page with a revised effective date. Continued use of our services constitutes acceptance of the updated Terms.</p>
+      <h4>13. Contact Us</h4>
+      <p>For questions about these Terms, please contact us:</p>
+      <p><strong>Summit Edge Global</strong><br/>Email: <a href="mailto:career.summitedge@gmail.com" style="color:var(--teal-dark)">career.summitedge@gmail.com</a><br/>Phone: <a href="tel:+8801522122194" style="color:var(--teal-dark)">+8801522122194</a></p>
+    </div>
+    <div class="modal-footer">
+      <p>By using our services, you acknowledge that you have read and agree to these Terms of Service.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== NAVBAR SCROLL ===== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ===== HAMBURGER MENU ===== */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-nav-link, .mobile-menu .btn').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ===== SCROLL ANIMATIONS ===== */
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => observer.observe(el));
+
+/* ===== ANIMATED COUNTERS ===== */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+/* ===== FAQ ACCORDION ===== */
+document.querySelectorAll('.faq-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const item = question.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ===== FORM SUBMIT ===== */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button[type="submit"]');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+  setTimeout(() => {
+    this.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }, 1200);
+});
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ===== TRIGGER HERO ANIMATIONS ===== */
+window.addEventListener('load', () => {
+  document.querySelectorAll('#hero .fade-up').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+});
+
+/* ===== LEGAL MODALS ===== */
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id);
+  });
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+  }
+});
+</script>
+</body>
+</html>
